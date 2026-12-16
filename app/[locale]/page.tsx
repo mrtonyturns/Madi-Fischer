@@ -158,6 +158,10 @@ export default async function Home({
 
   return (
     <>
+      <a href="#main" className="skip-link btn btn-stone">
+        {t.nav.skip}
+      </a>
+
       <SiteHeader
         links={navLinks}
         cta={t.nav.cta}
@@ -168,7 +172,7 @@ export default async function Home({
         closeLabel={t.nav.close}
       />
 
-      <main>
+      <main id="main">
         <Hero
           eyebrow={t.hero.eyebrow}
           title={t.hero.title}
@@ -179,6 +183,7 @@ export default async function Home({
           ctaSecondaryHref={ctaHref}
           scrollCue={t.hero.scrollCue}
           imageAlt={t.hero.imageAlt}
+          pauseLabel={t.hero.pause}
         />
 
         {/*
@@ -215,7 +220,11 @@ export default async function Home({
 
           {/* Image carousel with a content card and numeric pagination. */}
           <section aria-label={t.highlights.eyebrow}>
-            <Highlights slides={slides} />
+            <Highlights
+              slides={slides}
+              prevLabel={t.highlights.prev}
+              nextLabel={t.highlights.next}
+            />
           </section>
 
           {/* The casas — stacked full-width image cards. */}
@@ -489,11 +498,11 @@ export default async function Home({
                 </a>
               </p>
             ))}
-            <p className="mt-4 text-sm text-cream/45">{t.contact.location}</p>
+            <p className="mt-4 text-sm text-cream/50">{t.contact.location}</p>
           </div>
         </div>
         <div className="relative z-10 mx-auto mt-12 max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-cream/12 py-7 text-sm text-cream/45">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-cream/12 py-7 text-sm text-cream/50">
             <p>
               © {new Date().getFullYear()} Fischer Tropitel. {t.footer.rights}
             </p>

@@ -46,7 +46,6 @@ export default function GlobalNotFound() {
           <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 py-10 sm:px-8 sm:py-12">
             <a
               href="/en/"
-              aria-label="Fischer Tropitel — home"
               className="inline-flex w-fit rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
             >
               <Logo className="text-cream" />
@@ -123,7 +122,7 @@ export default function GlobalNotFound() {
               </div>
             </div>
 
-            <p className="text-sm text-cream/45">
+            <p className="text-sm text-cream/50">
               &copy; {new Date().getFullYear()} Fischer Tropitel. Pura vida.
             </p>
           </div>
