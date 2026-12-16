@@ -66,10 +66,11 @@ export function SiteHeader({
         }`}
       >
         <div className="mx-auto flex h-[84px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          {/* No aria-label: the visible name is the link's name, so voice
+              control users can say what they see. */}
           <a
             href="#top"
             className="text-cream transition-opacity hover:opacity-80"
-            aria-label="Fischer Tropitel — home"
           >
             <Logo compact />
           </a>
@@ -77,7 +78,7 @@ export function SiteHeader({
           <div className="flex items-center gap-3 sm:gap-5">
             <a
               href={switchHref}
-              className="hidden text-[0.8125rem] font-semibold tracking-[0.14em] text-cream/70 uppercase transition-colors hover:text-cream md:block"
+              className="hidden text-[0.8125rem] font-semibold tracking-[0.14em] text-cream/85 uppercase transition-colors hover:text-cream md:block"
             >
               {switchLabel}
             </a>

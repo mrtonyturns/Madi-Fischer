@@ -54,7 +54,10 @@ export function CasaSlides({
       </AnimatePresence>
 
       {slides.length > 1 ? (
-        <div className="absolute top-5 right-5 z-10 flex items-center gap-2.5 sm:top-7 sm:right-7">
+        // The card's scrim only darkens the bottom, so over a bright sky or a
+        // white roof the counter and the arrows had nothing to read against.
+        // A dark glass backing keeps them legible on every photo.
+        <div className="focus-on-dark absolute top-4 right-4 z-10 flex items-center gap-2.5 rounded-full bg-canopy-deep/70 p-1 backdrop-blur-md sm:top-6 sm:right-6">
           <button
             type="button"
             onClick={() => go(-1)}

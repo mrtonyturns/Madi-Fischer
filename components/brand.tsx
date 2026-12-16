@@ -98,6 +98,9 @@ export function Logo({
         <span className="font-display text-[1.0625rem] font-semibold tracking-[0.2em] uppercase">
           Fischer
         </span>
+        {/* A real space between the two words, so the name reads as
+            "Fischer Tropitel" to screen readers rather than one word. The
+            flex column ignores it, so nothing moves on screen. */}{" "}
         <span className="mt-[3px] font-display text-[1.0625rem] font-normal tracking-[0.2em] uppercase opacity-80">
           Tropitel
         </span>

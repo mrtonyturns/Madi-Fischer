@@ -64,6 +64,19 @@
   --border: oklch(0.9 0.016 130);
   --input: oklch(0.9 0.016 130);
   --ring: var(--moss);
+
+  /* Keyboard focus ring. Moss on the light grounds (4.3:1 on the page);
+     the dark grounds below switch it to cream. */
+  --focus: var(--moss);
+}
+
+/* Dark grounds and photos: the moss ring drops to ~3.6:1 on canopy and less
+   over footage, so the ring turns cream there (17:1 on canopy). */
+header,
+.bg-canopy-deep,
+.focus-on-dark,
+.skip-link {
+  --focus: var(--cream);
 }
 
 .dark {
@@ -139,6 +152,12 @@
     border-color: var(--border);
     outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
   }
+  /* A solid 2px ring for anything without a focus style of its own. The
+     half-transparent 1px default was close to invisible on every ground. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
@@ -208,7 +227,7 @@
     transform: scale(0.985);
   }
   .btn:focus-visible {
-    outline: 2px solid var(--moss);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 
@@ -399,11 +418,36 @@
   animation: nudge 2.4s ease-in-out infinite;
 }
 
+/* The hero's pause button also stills the scroll cue's drift. */
+[data-motion-paused] .nudge {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sway,
   .nudge {
     animation: none;
   }
+  /* The footage is a still photo here, so there is nothing to pause. */
+  .hero-pause {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   SKIP LINK — off screen until a keyboard user tabs to it, then it drops in
+   at the top left as a stone button.
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(calc(-100% - 2rem));
+}
+.skip-link:focus {
+  transform: none;
 }
 
 

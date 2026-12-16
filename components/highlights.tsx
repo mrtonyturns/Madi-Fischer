@@ -21,7 +21,15 @@ export interface Slide {
  * numeric "01 / 03" pagination — the signature pattern of the art direction
  * this site follows. Manual navigation only; slides crossfade via Motion.
  */
-export function Highlights({ slides }: { slides: Slide[] }) {
+export function Highlights({
+  slides,
+  prevLabel,
+  nextLabel,
+}: {
+  slides: Slide[];
+  prevLabel: string;
+  nextLabel: string;
+}) {
   const [index, setIndex] = React.useState(0);
   const go = (d: number) =>
     setIndex((i) => (i + d + slides.length) % slides.length);
@@ -68,11 +76,11 @@ export function Highlights({ slides }: { slides: Slide[] }) {
             </Btn>
           </motion.div>
 
-          <div className="mt-7 flex items-center gap-4 text-cream">
+          <div className="focus-on-dark mt-7 flex items-center gap-4 text-cream">
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Previous slide"
+              aria-label={prevLabel}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/45 transition-all duration-300 hover:border-cream hover:bg-cream hover:text-canopy"
             >
               <ArrowLeft className="h-5 w-5" aria-hidden />
@@ -85,7 +93,7 @@ export function Highlights({ slides }: { slides: Slide[] }) {
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Next slide"
+              aria-label={nextLabel}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/45 transition-all duration-300 hover:border-cream hover:bg-cream hover:text-canopy"
             >
               <ArrowLeft className="h-5 w-5 rotate-180" aria-hidden />

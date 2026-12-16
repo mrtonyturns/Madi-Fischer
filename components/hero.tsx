@@ -8,6 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { Pause, Play } from "lucide-react";
 import * as React from "react";
 
 import { Btn } from "@/components/ui/btn";
@@ -50,6 +51,7 @@ export function Hero({
   ctaSecondaryHref,
   scrollCue,
   imageAlt,
+  pauseLabel,
 }: {
   eyebrow: string;
   title: string;
@@ -60,9 +62,12 @@ export function Hero({
   ctaSecondaryHref: string;
   scrollCue: string;
   imageAlt: string;
+  pauseLabel: string;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  // The footage loops for good, so it needs a way to stop it (WCAG 2.2.2).
+  const [paused, setPaused] = React.useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -74,9 +79,15 @@ export function Hero({
       ref={ref}
       id="top"
       className="relative z-0 h-[170svh] bg-canopy-deep"
+      data-motion-paused={paused || undefined}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
-        <Stage p={scrollYProgress} reduce={!!reduce} imageAlt={imageAlt} />
+        <Stage
+          p={scrollYProgress}
+          reduce={!!reduce}
+          paused={paused}
+          imageAlt={imageAlt}
+        />
 
         {/* ---- Copy ---- */}
         <Copy
@@ -91,6 +102,24 @@ export function Hero({
           ctaSecondaryHref={ctaSecondaryHref}
           scrollCue={scrollCue}
         />
+
+        {/* Same stone as the scroll cue and the menu trigger. Not rendered
+            with reduced motion: the footage is a still photo then. */}
+        {reduce ? null : (
+          <button
+            type="button"
+            onClick={() => setPaused((v) => !v)}
+            aria-pressed={paused}
+            aria-label={pauseLabel}
+            className="hero-pause absolute right-5 bottom-8 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-cream/8 text-cream backdrop-blur-md transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-canopy-deep sm:right-8"
+          >
+            {paused ? (
+              <Play className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <Pause className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+            )}
+          </button>
+        )}
       </div>
     </section>
   );
@@ -101,10 +130,12 @@ export function Hero({
 function Stage({
   p,
   reduce,
+  paused,
   imageAlt,
 }: {
   p: MotionValue<number>;
   reduce: boolean;
+  paused: boolean;
   imageAlt: string;
 }) {
   // The footage is 720p, so every bit of zoom costs sharpness. It rests at
@@ -128,6 +159,10 @@ function Stage({
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
+    if (paused) {
+      video.pause();
+      return;
+    }
     const play = () => {
       if (document.visibilityState === "visible") {
         video.play().catch(() => {
@@ -138,7 +173,7 @@ function Stage({
     play();
     document.addEventListener("visibilitychange", play);
     return () => document.removeEventListener("visibilitychange", play);
-  }, [reduce]);
+  }, [reduce, paused]);
 
   return (
     <>

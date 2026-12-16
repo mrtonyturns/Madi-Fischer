@@ -31,6 +31,12 @@ export interface FormLabels {
   successTitle: string;
   successBody: string;
   genericError: string;
+  /** Shown after each required label, e.g. "Name (required)". */
+  required: string;
+  nameMissing: string;
+  emailMissing: string;
+  emailInvalid: string;
+  messageMissing: string;
 }
 
 interface Dictionary {
@@ -51,6 +57,8 @@ interface Dictionary {
     switchHref: string;
     menu: string;
     close: string;
+    /** Skip link, the first thing a keyboard user reaches on the page. */
+    skip: string;
   };
   hero: {
     eyebrow: string;
@@ -60,10 +68,14 @@ interface Dictionary {
     ctaSecondary: string;
     scrollCue: string;
     imageAlt: string;
+    /** Pause button for the looping background video. */
+    pause: string;
   };
   highlights: {
     eyebrow: string;
     items: { title: string; text: string; cta: string; href: string }[];
+    prev: string;
+    next: string;
   };
   stats: {
     eyebrow: string;
@@ -166,6 +178,7 @@ export const dict: Record<Locale, Dictionary> = {
       switchHref: "/es/",
       menu: "Open menu",
       close: "Close menu",
+      skip: "Skip to main content",
     },
     hero: {
       eyebrow: "Quepos, Costa Rica",
@@ -176,6 +189,7 @@ export const dict: Record<Locale, Dictionary> = {
       scrollCue: "Scroll",
       imageAlt:
         "Aerial view of the waterfall and river below the Fischer Tropitel casas near Quepos, Costa Rica",
+      pause: "Pause background video",
     },
     highlights: {
       eyebrow: "Life on the mountain",
@@ -199,6 +213,8 @@ export const dict: Record<Locale, Dictionary> = {
           href: "#area",
         },
       ],
+      prev: "Previous slide",
+      next: "Next slide",
     },
     stats: {
       eyebrow: "Your vacation, our mountain",
@@ -434,6 +450,11 @@ export const dict: Record<Locale, Dictionary> = {
       successTitle: "Thanks — we got it.",
       successBody: "We'll be in touch shortly.",
       genericError: "Something went wrong. Please try again.",
+      required: "required",
+      nameMissing: "Please add your name.",
+      emailMissing: "Please add your email address.",
+      emailInvalid: "That email address doesn't look right.",
+      messageMissing: "Please tell us a little about your trip.",
     },
     footer: {
       tagline: "Jungle casa rentals near Quepos, Costa Rica",
@@ -463,6 +484,7 @@ export const dict: Record<Locale, Dictionary> = {
       switchHref: "/en/",
       menu: "Abrir menú",
       close: "Cerrar menú",
+      skip: "Saltar al contenido principal",
     },
     hero: {
       eyebrow: "Quepos, Costa Rica",
@@ -473,6 +495,7 @@ export const dict: Record<Locale, Dictionary> = {
       scrollCue: "Baje",
       imageAlt:
         "Vista aérea de la catarata y el río bajo las casas de Fischer Tropitel cerca de Quepos, Costa Rica",
+      pause: "Pausar el video de fondo",
     },
     highlights: {
       eyebrow: "La vida en la montaña",
@@ -496,6 +519,8 @@ export const dict: Record<Locale, Dictionary> = {
           href: "#area",
         },
       ],
+      prev: "Diapositiva anterior",
+      next: "Diapositiva siguiente",
     },
     stats: {
       eyebrow: "Sus vacaciones, nuestra montaña",
@@ -731,6 +756,11 @@ export const dict: Record<Locale, Dictionary> = {
       successTitle: "¡Gracias! Lo recibimos.",
       successBody: "Le escribiremos pronto.",
       genericError: "Algo salió mal. Inténtelo de nuevo.",
+      required: "obligatorio",
+      nameMissing: "Por favor escriba su nombre.",
+      emailMissing: "Por favor escriba su correo electrónico.",
+      emailInvalid: "Ese correo electrónico no parece correcto.",
+      messageMissing: "Por favor cuéntenos un poco sobre su viaje.",
     },
     footer: {
       tagline: "Casas de alquiler en la selva cerca de Quepos, Costa Rica",
